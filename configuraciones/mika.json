@@ -1,0 +1,24 @@
+{
+ "personaje": "AVATAR",
+ "rotulo": "AI-generated virtual avatar",
+ "referencias": [
+  {
+   "archivo": "portrait.jpg",
+   "sha256": "REPLACE_WITH_SHA256_OF_YOUR_PORTRAIT",
+   "nota": "Put a portrait you have the rights to in referencias/."
+  }
+ ],
+ "ajustes": {
+  "camara": -1,
+  "espejo": true,
+  "expresion": 1.0,
+  "cabeza": 0.9,
+  "desplazamiento": 0.5,
+  "acercamiento": 0.5,
+  "parpado": 1.0,
+  "suavizado": 1.0,
+  "detalle": 1.0,
+  "rotulo": true,
+  "motor": "ligero"
+ }
+}

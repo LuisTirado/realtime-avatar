@@ -1,0 +1,10 @@
+numpy>=2,<3
+mlx==0.31.2
+coremltools==9.0
+mediapipe==0.10.32
+opencv-contrib-python<5
+pillow
+fastapi
+uvicorn
+websockets
+huggingface_hub

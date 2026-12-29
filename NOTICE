@@ -1,0 +1,18 @@
+Realtime Avatar
+Copyright 2026 Luis Tirado. MIT License, except for the file listed first.
+
+Included third-party file
+  src/mika/mp203_index.json is copied without changes from Ampixa talkinghead
+  (https://github.com/Ampixa/talkinghead), Copyright 2026 Ampixa, Apache License 2.0.
+  See licenses/Apache-2.0.txt. That project is a modified derivative of Ditto (antgroup/ditto-talkinghead).
+
+Reimplemented method
+  The crop geometry in src/mika/seguimiento.py follows LivePortrait's criterion
+  (https://github.com/KwaiVGI/LivePortrait), Copyright (c) 2024 Kuaishou Visual Generation and
+  Interaction Center, MIT License.
+  The One Euro filter follows Casiez, Roussel and Vogel (CHI 2012).
+
+Loaded at run time, not included
+  Ampixa talkinghead Core ML renderer    Apache-2.0, derived from Ditto and LivePortrait
+  FasterLivePortrait-MLX and its weights MIT code by Ivan Fioravanti; check the weights' own terms
+  MediaPipe Face Landmarker              Apache-2.0

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: Realtime Avatar
+abstract: Webcam-driven portrait animation on Apple Silicon with MLX and Core ML.
+type: software
+authors:
+  - family-names: Tirado Campillay
+    given-names: Luis
+version: 0.4.0
+license: [MIT, Apache-2.0]
+repository-code: https://github.com/LuisTirado/realtime-avatar
+url: https://luistirado.github.io
+date-released: 2026-12-29
+keywords:
+  - Core ML
+  - MLX
+  - face animation
+  - latency

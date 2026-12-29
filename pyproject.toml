@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realtime-avatar"
+version = "0.4.0"
+description = "Webcam-driven portrait animation on Apple Silicon with MLX and Core ML"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "licenses/*"]
+authors = [{ name = "Luis Tirado" }]
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[project.urls]
+Repository = "https://github.com/LuisTirado/realtime-avatar"
+Changelog = "https://github.com/LuisTirado/realtime-avatar/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.8", "mypy>=1.18"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mika*"]
+
+[tool.setuptools.package-data]
+mika = ["mp203_index.json", "ui/*"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["src/pruebas"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "FURB167", "RUF100"]
+ignore = [
+    "E731", # short lambdas are used for local maths
+    "E741", # single-letter names follow the formulas
+    "B905", # zip lengths are fixed by construction
+]
+
+[tool.mypy]
+ignore_missing_imports = true

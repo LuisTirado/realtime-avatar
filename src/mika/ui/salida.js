@@ -1,0 +1,5 @@
+// Pinta el cuadro más reciente. Mide cuándo se dibuja cada cuadro ÚNICO; los refrescos de pantalla no cuentan.
+function salida(cv,{de="panel"}={}){const x=cv.getContext("2d",{alpha:false,desynchronized:true});let u=null,L=[],n=0;
+ (function abre(){const w=new WebSocket(`ws://${location.host}/ws/salida`);w.binaryType="arraybuffer";w.onmessage=async m=>{const h=new DataView(m.data),t=h.getFloat64(0,true),k=h.getUint32(8,true);try{const i=await createImageBitmap(new Blob([new Uint8Array(m.data,16)],{type:"image/jpeg"}));if(u)u.i.close();u={i,t,k};}catch(e){}w.send("1");};w.onclose=()=>setTimeout(abre,800);})();
+ (function p(){if(u){x.drawImage(u.i,0,0,cv.width,cv.height);u.i.close();if(u.t){const a=Date.now();L.push([a,a-u.t]);n++;}u=null;}requestAnimationFrame(p);})();
+ setInterval(()=>{if(L.length){const c=L;L=[];fetch("/api/cliente",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({de,n:c.length,oculta:document.hidden,obs:!!window.obsstudio,c})}).catch(()=>{});}},1000);}
